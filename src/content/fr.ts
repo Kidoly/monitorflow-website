@@ -36,7 +36,7 @@ export const fr: Copy = {
     version: "Dernière version",
     title: "Surveillez vos serveurs et votre réseau. Réparez ce qui casse. Gardez tout à jour.",
     lead:
-      "Le tout depuis une seule page web. Installez un serveur central, puis un petit programme, appelé agent, sur chaque serveur Linux ou Windows. Commutateurs, imprimantes, sites web et machines virtuelles sont surveillés sans agent. MonitorFlow vous prévient quand quelque chose ne va pas et garde vos serveurs à jour.",
+      "Le tout depuis une seule page web. Installez un serveur central, puis un petit programme, appelé agent, sur chaque serveur Linux ou Windows. Switchs, imprimantes, sites web et machines virtuelles sont surveillés sans agent. MonitorFlow vous prévient quand quelque chose ne va pas et garde vos serveurs à jour.",
     audience: "Pour une entreprise qui gère ses serveurs, un prestataire qui les gère pour ses clients, et votre homelab.",
     demo: "Essayer la démo en ligne",
     install: "Installer en 5 minutes",
@@ -121,7 +121,7 @@ export const fr: Copy = {
         title: "Équipements réseau et sites web",
         points: [
           "Ping et ports TCP ou UDP de n’importe quelle adresse, depuis le serveur central ou un relais du site",
-          "Commutateurs, routeurs, pare-feu, imprimantes, onduleurs et NAS en SNMP v1, v2c et v3, avec un modèle par type d’équipement",
+          "Switchs, routeurs, pare-feu, imprimantes, onduleurs et NAS en SNMP v1, v2c et v3, avec un modèle par type d’équipement",
           "N’importe quelle valeur SNMP de votre choix, avec vos propres fichiers MIB",
           "Les sites web comme un visiteur les voit : code de statut, texte attendu, temps de réponse, redirections et expiration du certificat",
           "Analysez une plage d’adresses et ajoutez ce qui est trouvé en un clic, à intervalle régulier si vous le voulez",
@@ -134,7 +134,7 @@ export const fr: Copy = {
           "NetFlow v5 et v9, IPFIX et sFlow v5, reçus par un relais du site ou le serveur central",
           "Quelles adresses, applications, protocoles et conversations utilisent la bande passante, 48 heures à la minute et 31 jours à l’heure",
           "Une alerte quand une adresse consomme trop pendant quelques minutes",
-          "Des cartes en direct d’un site ou d’un client, tirées des dépendances et des voisins que signalent les commutateurs, arrangées à la main et affichées sur un écran mural",
+          "Des cartes en direct d’un site ou d’un client, tirées des dépendances et des voisins que signalent les switchs, arrangées à la main et affichées sur un écran mural",
         ],
       },
       {
@@ -153,7 +153,7 @@ export const fr: Copy = {
         title: "Des alertes qui arrivent à la bonne personne",
         points: [
           "E-mail, webhook, Slack, Teams et Discord, acheminés selon le client et le site",
-          "Dépendances : quand un commutateur tombe, ce qui est derrière n’ouvre pas d’alerte en plus",
+          "Dépendances : quand un switch tombe, ce qui est derrière n’ouvre pas d’alerte en plus",
           "Des règles sur les moyennes et les tendances : « le disque sera plein dans 3 jours »",
           "Mettez en silence un contrôle ou tout un serveur, une fois ou chaque semaine ou chaque mois",
           "Plannings d’astreinte, et des relances aux suivants quand personne ne prend l’alerte en charge",
