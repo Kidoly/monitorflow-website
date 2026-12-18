@@ -72,7 +72,9 @@ export function PricingCalculator({ lang }: { lang: Lang }) {
             <ul>
               <li>
                 {c.billed(q.billedServers)}
-                {q.billedServers > servers ? ` (${c.minimumApplied})` : ""}: {eur(q.serversTotal)}
+                {q.billedServers > servers ? ` (${c.minimumApplied})` : ""}
+                {lang === "fr" ? "\u00a0: " : ": "}
+                {eur(q.serversTotal)}
               </li>
               {q.discountPercent > 0 ? <li>{c.discount(q.discountPercent)}</li> : null}
               {q.centralServers > 0 ? <li>{c.central(q.centralServers, eur(q.centralTotal))}</li> : null}

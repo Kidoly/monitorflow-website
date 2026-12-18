@@ -69,7 +69,7 @@ export function PricingPage({ lang }: { lang: Lang }) {
                     )}
                   </div>
                   <div className="minimum">
-                    {p.minimum}:{" "}
+                    {p.minimum}{lang === "fr" ? "\u00a0: " : ": "}
                     {isFree
                       ? p.noMinimum
                       : tier.minCentralServers

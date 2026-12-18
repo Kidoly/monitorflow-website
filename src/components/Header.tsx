@@ -22,7 +22,7 @@ export function Header({ lang, alternates, current }: { lang: Lang; alternates: 
           <img className="only-dark" src="/brand/slime-sombre-petit.svg" alt="" width={32} height={32} />
           <span>MonitorFlow</span>
         </a>
-        <nav className="nav" aria-label="Main">
+        <nav className="nav" aria-label={t.main}>
           {links.map((l) => (
             <a key={l.href} href={l.href} aria-current={l.id && l.id === current ? "page" : undefined}>
               {l.label}
@@ -39,7 +39,7 @@ export function Header({ lang, alternates, current }: { lang: Lang; alternates: 
           </a>
           <details className="mobile-nav">
             <summary className="icon-btn menu-toggle" aria-label={t.menu}>{icons.menu}</summary>
-            <nav className="mobile-panel" aria-label="Main">
+            <nav className="mobile-panel" aria-label={t.main}>
               {links.map((l) => (
                 <a key={l.href} href={l.href}>{l.label}</a>
               ))}
