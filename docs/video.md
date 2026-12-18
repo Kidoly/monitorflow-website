@@ -24,10 +24,10 @@ The page uses the browser's own player: no autoplay, `preload="metadata"`, the p
 
 ## Check before featuring it
 
-Against what the product does today (its code at release 0.16.1):
+Against what the product does today (its code at release 0.16.2):
 
 - **"RHEL" in the update scene** (the wave labels and "Package mirrors for Debian, Ubuntu and RHEL"). The mirrors cover Debian 12 and 13, Ubuntu 22.04 and 24.04 LTS, and Rocky Linux and AlmaLinux 9 and 10, not RHEL itself. Say "Rocky/Alma" or "RHEL family" in the video.
 - **"Waves" in the update scene** (its labels and the line "Updates roll out in waves"). The product calls them batches ("Batch 1", "Batch 2"; "Lot" in French), and the captions already say "batches" and "par lots". The video should too.
 - The AI scene shows a button "Approved". The product's button reads **"Approve"** (next to "Edit" and "Reject…"); showing it before the click would match the site.
 - **"Nothing runs without a person saying yes"** (captions and AI scene). Read-only commands and two clean-ups (the package cache, old journal logs) run on their own, and an administrator can let low-impact commands run alone for a customer or site. The site says "Nothing risky runs without a person saying yes"; the video should too.
-- Everything else (outbound-only agents with mutual TLS, the five notification channels, updates in batches with Windows and winget, Flatpak and Snap, customers kept apart, the one-line install, "Free and open source") matches release 0.16.1.
+- Everything else (outbound-only agents with mutual TLS, the five notification channels, updates in batches with Windows and winget, Flatpak and Snap, customers kept apart, the one-line install, "Free and open source") matches release 0.16.2.
