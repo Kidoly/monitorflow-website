@@ -6,10 +6,10 @@ export const en = {
   meta: {
     homeTitle: "MonitorFlow: monitor your servers, network and websites, fix what breaks",
     homeDescription:
-      "Free and open source monitoring for Linux and Windows servers, network devices and websites: alerts, availability reports, updates in waves and AI fixes a person approves.",
+      "Free and open source monitoring for Linux and Windows servers, network devices and websites: alerts, availability reports, updates in batches and AI fixes a person approves.",
     pricingTitle: "Pricing: free and open source, support if you want it | MonitorFlow",
     pricingDescription:
-      "Every feature to watch, alert on, update and fix servers is free, with no limit. Subscriptions add support, a tested update channel and high availability.",
+      "Every feature to watch, alert on, update and fix servers is free, with no limit. Subscriptions add support, tested releases and high availability.",
     guidesTitle: "How to monitor your servers: step-by-step guides | MonitorFlow",
     guidesDescription:
       "Step-by-step guides to monitor servers, network devices, websites, databases, virtual machines, Linux and Windows services with MonitorFlow, and get alerted.",
@@ -23,6 +23,7 @@ export const en = {
     demo: "Live demo",
     github: "GitHub",
     menu: "Menu",
+    main: "Main",
     home: "MonitorFlow home",
     language: "Language",
     theme: { label: "Theme", system: "Theme: follows your system", light: "Theme: light", dark: "Theme: dark" },
@@ -96,7 +97,7 @@ export const en = {
         id: "monitoring",
         title: "Watch your servers",
         points: [
-          "CPU, memory, disks, disk I/O, network traffic, services and ports",
+          "CPU, memory, disks, disk activity, network traffic, services and ports",
           "Logs: journald, the Windows Event Log and log files",
           "Your own Bash or PowerShell scripts as checks",
           "Sensible limits out of the box, changed per server or per site",
@@ -131,7 +132,7 @@ export const en = {
           "NetFlow v5 and v9, IPFIX and sFlow v5, received by a relay of the site or the central server",
           "Which addresses, applications, protocols and conversations use the bandwidth, 48 hours by the minute and 31 days by the hour",
           "An alert when one address uses too much for some minutes",
-          "Live maps of a site or a customer, drawn from discovery and dependencies, arranged by hand and shown on a wall screen",
+          "Live maps of a site or a customer, drawn from dependencies and the neighbours switches report, arranged by hand and shown on a wall screen",
         ],
       },
       {
@@ -153,18 +154,18 @@ export const en = {
           "Dependencies: when a switch goes down, what sits behind it opens no alert of its own",
           "Rules on averages and trends: \"the disk will be full in 3 days\"",
           "Silence one check or a whole server, once or every week or month",
-          "On-call rotations, and a reminder to the next people when nobody acknowledges",
-          "Push notifications on your phone, without an app store: add MonitorFlow to its home screen",
+          "On-call schedules, and follow-ups to the next people when nobody acknowledges",
+          "Notifications on your phone, without an app store: add MonitorFlow to its home screen",
         ],
       },
       {
         id: "updates",
-        title: "Updates in waves, when you choose",
+        title: "Updates in batches, when you choose",
         points: [
           "Local copies (mirrors) of the package repositories of Debian 12 and 13, Ubuntu 22.04 and 24.04 LTS, Rocky Linux and AlmaLinux 9 and 10, for x86_64",
-          "On demand by default: packages are fetched when first needed and kept under a cap, 100 GB by default",
-          "Update campaigns in waves, during the hours you choose, stopped on failure",
-          "Major upgrades in waves: Debian 12 to 13, Ubuntu LTS to the next one, RHEL and AlmaLinux 8 to 9 and 9 to 10, Rocky Linux 8 to 9",
+          "On demand by default: packages are fetched when first needed and kept under a cap, 100 GiB by default",
+          "Update campaigns in batches, during the hours you choose, stopped on failure",
+          "Major upgrades in batches: Debian 12 to 13, Ubuntu LTS to the next one, RHEL and AlmaLinux 8 to 9 and 9 to 10, Rocky Linux 8 to 9",
           "Windows Update, and apps through winget, Flatpak and Snap",
         ],
       },
@@ -195,7 +196,7 @@ export const en = {
         title: "Dashboards and a wall screen",
         points: [
           "Build your own dashboards from any metric",
-          "Wall screen or TV mode: full screen, large text, refreshes by itself",
+          "Show on a wall screen or a TV: full screen, large text, refreshes by itself",
           "A read-only display link that needs no sign-in, and that you can revoke",
         ],
       },
@@ -203,8 +204,8 @@ export const en = {
         id: "integrations",
         title: "Fits in with your tools",
         points: [
-          "Sign in with your identity provider: OpenID Connect, or LDAP over TLS",
-          "Move hosts, checks, thresholds and channels from another monitoring tool, with a preview first",
+          "Sign in with your company's accounts: OpenID Connect, or an LDAP directory over TLS",
+          "Move servers, checks, thresholds and channels from another monitoring tool, with a preview first",
           "A public API documented with OpenAPI: everything the web interface does",
           "Signed outgoing webhooks, and signed plugins to add checks and channels",
           "HaloPSA: a ticket per incident, closed when it is resolved, and servers synced as assets",
@@ -216,7 +217,7 @@ export const en = {
         points: [
           "One command installs the central server, one adds a server",
           "Update the central server in two clicks: a backup first, and it rolls back on its own if something fails",
-          "Agents and relays upgrade themselves, server by server",
+          "Agents and relays update themselves, a few at a time",
           "A backup every day, the last seven kept",
         ],
       },
@@ -249,6 +250,7 @@ export const en = {
     mock: {
       alert: "nginx stopped on web-02",
       diagnosis: "A failed reload stopped nginx. Its configuration now tests clean.",
+      ai: "AI",
       suggested: "Suggested command",
       risk: "Low impact: waits for a person",
       audit: "Written to the audit log",
@@ -317,7 +319,7 @@ export const en = {
       },
       {
         title: "A subscription buys peace of mind",
-        text: "Support with response times, the tested update channel and, in Enterprise, high availability.",
+        text: "Support with response times, tested releases and, in Enterprise, high availability.",
       },
       {
         title: "Nothing ever stops",
@@ -340,12 +342,12 @@ export const en = {
       community: {
         name: "Community",
         tagline: "For homelabs, evaluation and any team that supports itself.",
-        features: ["Every feature except high availability", "Community forum", "Updates from the main channel", "No limit on servers or users"],
+        features: ["Every feature except high availability", "Community forum", "Every release as soon as it is published", "No limit on servers or users"],
       },
       basic: {
         name: "Basic",
         tagline: "For small companies.",
-        features: ["Tested update channel", "5 support tickets a year", "Answer by the next business day"],
+        features: ["Tested releases", "5 support tickets a year", "Answer by the next business day"],
       },
       standard: {
         name: "Standard",
@@ -359,7 +361,7 @@ export const en = {
       },
       enterprise: {
         name: "Enterprise",
-        tagline: "When the platform must survive the loss of a host.",
+        tagline: "When the platform must survive the loss of a machine.",
         features: ["Everything in Premium", "High availability: more than one central server, added with one command"],
       },
     },
@@ -378,7 +380,7 @@ export const en = {
       perMonth: "about",
       perMonthSuffix: "per month",
       billed: (n: number) => `Billed for ${n} servers`,
-      minimumApplied: "the tier's minimum",
+      minimumApplied: "the plan's minimum",
       discount: (p: number) => `${p}% volume discount`,
       central: (n: number, total: string) => `${n} central servers: ${total}`,
       communityResult: "Free, for any number of servers.",
@@ -392,7 +394,7 @@ export const en = {
       },
       {
         q: "What happens when my subscription ends?",
-        a: "Nothing stops. Monitoring, alerts, updates and your central servers keep running. You lose support and the tested update channel, and you cannot add central servers beyond the first.",
+        a: "Nothing stops. Monitoring, alerts, updates and your central servers keep running. You lose support and tested releases, and you cannot add central servers beyond the first.",
       },
       {
         q: "Can I host it myself?",
@@ -416,6 +418,7 @@ export const en = {
     title: "How to monitor your servers",
     lead: "Step-by-step guides: what can go wrong, what MonitorFlow checks, how to add the check and what to look at first when it fires.",
     breadcrumb: "Guides",
+    crumbs: "Breadcrumb",
     otherLang: "Lire en français",
     ctaTitle: "Not using MonitorFlow yet?",
     ctaText: "Free and open source. Install the central server in one command, or look around the live demo first.",
