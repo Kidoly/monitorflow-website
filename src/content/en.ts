@@ -71,11 +71,11 @@ export const en = {
     items: [
       {
         title: "An agent on each server",
-        text: "A small program that measures CPU, memory, disks, services, ports and logs, and sends them to the central server. Linux (any distribution with systemd, x86_64 or ARM64) and Windows.",
+        text: "A small program that measures CPU, memory, disks, services, ports and logs, and sends them to the central server. Linux (any distribution with systemd, x86_64 or ARM64) and Windows (x86_64).",
       },
       {
         title: "Outbound only, encrypted",
-        text: "Agents only connect out: nothing to open in the firewall of the servers you watch. Every connection uses mutual TLS (mTLS): it is encrypted, and both sides prove who they are with certificates.",
+        text: "Agents only connect out: nothing to open in the firewall of the servers you watch, even for a remote terminal or desktop. Every connection uses mutual TLS (mTLS): it is encrypted, and both sides prove who they are with certificates.",
       },
       {
         title: "A relay for remote sites",
@@ -104,6 +104,16 @@ export const en = {
         ],
       },
       {
+        id: "apps",
+        title: "Databases, containers and clouds",
+        points: [
+          "Ready-made checks for PostgreSQL, MySQL and MariaDB, SQL Server and Redis, with their default alerts",
+          "Docker containers, and Kubernetes clusters with their nodes, pods and deployments",
+          "Java applications through JMX: memory, garbage collection, threads, Tomcat and Kafka",
+          "AWS, Azure and Google Cloud virtual machines through their APIs, with read-only credentials",
+        ],
+      },
+      {
         id: "network",
         title: "Network devices and websites",
         points: [
@@ -112,6 +122,16 @@ export const en = {
           "Any SNMP value you name, with your own MIB files",
           "Websites as a visitor sees them: status code, expected text, response time, redirects and certificate expiry",
           "Scan an address range and add what it finds in one click, on a schedule if you like",
+        ],
+      },
+      {
+        id: "flows",
+        title: "Traffic flows and network maps",
+        points: [
+          "NetFlow v5 and v9, IPFIX and sFlow v5, received by a relay of the site or the central server",
+          "Which addresses, applications, protocols and conversations use the bandwidth, 48 hours by the minute and 31 days by the hour",
+          "An alert when one address uses too much for some minutes",
+          "Live maps of a site or a customer, drawn from discovery and dependencies, arranged by hand and shown on a wall screen",
         ],
       },
       {
@@ -134,16 +154,30 @@ export const en = {
           "Rules on averages and trends: \"the disk will be full in 3 days\"",
           "Silence one check or a whole server, once or every week or month",
           "On-call rotations, and a reminder to the next people when nobody acknowledges",
+          "Push notifications on your phone, without an app store: add MonitorFlow to its home screen",
         ],
       },
       {
         id: "updates",
         title: "Updates in waves, when you choose",
         points: [
-          "Local copies (mirrors) of the Debian, Ubuntu and RHEL-family package repositories",
-          "On demand by default: packages are fetched when first needed, so mirrors fit in about 100 GB",
+          "Local copies (mirrors) of the package repositories of Debian 12 and 13, Ubuntu 22.04 and 24.04 LTS, Rocky Linux and AlmaLinux 9 and 10, for x86_64",
+          "On demand by default: packages are fetched when first needed and kept under a cap, 100 GB by default",
           "Update campaigns in waves, during the hours you choose, stopped on failure",
+          "Major upgrades in waves: Debian 12 to 13, Ubuntu LTS to the next one, RHEL and AlmaLinux 8 to 9 and 9 to 10, Rocky Linux 8 to 9",
           "Windows Update, and apps through winget, Flatpak and Snap",
+        ],
+      },
+      {
+        id: "manage",
+        title: "Manage servers from your browser",
+        points: [
+          "A terminal on Linux and Windows servers, and the desktop of Windows servers, from the server's page",
+          "Browse, download and send files",
+          "A script library, run on a server, a business service or a whole site, now or later, or by itself when an incident opens",
+          "Install and remove software from a catalogue: winget and MSI on Windows, apt and dnf on Linux",
+          "What each server is made of and runs, searchable across the fleet, with its changes over time",
+          "Remote access, scripts and software only on servers installed to allow them. Everything is audited",
         ],
       },
       {
@@ -173,6 +207,7 @@ export const en = {
           "Move hosts, checks, thresholds and channels from another monitoring tool, with a preview first",
           "A public API documented with OpenAPI: everything the web interface does",
           "Signed outgoing webhooks, and signed plugins to add checks and channels",
+          "HaloPSA: a ticket per incident, closed when it is resolved, and servers synced as assets",
         ],
       },
       {
@@ -189,9 +224,9 @@ export const en = {
   },
   ai: {
     eyebrow: "AI that proposes, a person approves",
-    title: "Nothing runs without a person saying yes.",
+    title: "Nothing risky runs without a person saying yes.",
     lead:
-      "When an alert opens, an AI reads the context, diagnoses the problem and suggests a command. You read it, then click Approve and run, or not.",
+      "When an alert opens, an AI reads the context, diagnoses the problem and suggests a command. You read it, then approve, edit or reject it.",
     points: [
       {
         title: "Any provider, or none outside",
@@ -199,7 +234,7 @@ export const en = {
       },
       {
         title: "Risk tiers",
-        text: "Commands that only look, like reading disk usage, may run on their own. Anything that changes a server waits for a person. Dangerous commands are refused outright, whatever the model says.",
+        text: "Commands that only look, like reading disk usage, run on their own, as do two clean-ups that lose nothing (package cache, old journal logs). Other changes wait for a person, unless an administrator lets low-impact ones run alone. Dangerous commands are refused outright, whatever the model says.",
       },
       {
         title: "Your servers agree first",
@@ -210,12 +245,12 @@ export const en = {
         text: "Every proposal, approval, command and output goes to an audit log that cannot be quietly changed.",
       },
     ],
-    approve: "Approve and run",
+    approve: "Approve",
     mock: {
-      alert: "Disk /var at 95% on web-02",
-      diagnosis: "Old journal logs are filling /var.",
+      alert: "nginx stopped on web-02",
+      diagnosis: "A failed reload stopped nginx. Its configuration now tests clean.",
       suggested: "Suggested command",
-      risk: "Changes the server: waits for a person",
+      risk: "Low impact: waits for a person",
       audit: "Written to the audit log",
     },
   },
@@ -234,7 +269,7 @@ export const en = {
       },
       {
         title: "Add your servers",
-        text: "In the web interface, open Administration › Add servers and copy the command, with its token. The same command works for every Linux server. For Windows, the same page shows a PowerShell line.",
+        text: "In the web interface, open Settings › Add servers and copy the command, with its token. The same command works for every Linux server. For Windows, the same page shows a PowerShell line.",
       },
       {
         title: "Watch them arrive",
@@ -245,9 +280,12 @@ export const en = {
     copied: "Copied",
     requirementsTitle: "What you need",
     requirements: [
-      "A Linux machine with 2 vCPU and 4 GB of RAM: enough for about 8,000 servers in our load test. Docker is installed for you if it is missing.",
-      "Ports 443 and 80 (web interface), 7443 and 7445 (agents and relays), 7480 (packages, if you use updates).",
-      "Servers to watch: any Linux with systemd (x86_64 or ARM64), or Windows.",
+      "A Linux machine (x86_64 or ARM64) with 2 vCPU, 4 GB of RAM and OpenSSL 3 (Debian 12, Ubuntu 22.04, RHEL 9 or later): enough for about 8,000 servers in our load test. Docker is installed for you if it is missing.",
+      {
+        text: "Ports 443 and 80 (web interface), 7443 and 7445 (agents and relays), 7480 (packages, if you use updates). UDP 2055, 6343 and 4739 only if devices send their traffic flows to the central server.",
+        link: "Every port and connection",
+      },
+      "Servers to watch: any Linux with systemd (x86_64 or ARM64), or Windows (x86_64).",
     ],
     fullGuide: "Full install guide",
   },
@@ -255,12 +293,9 @@ export const en = {
     title: "Coming",
     lead: "On the roadmap, not in a release yet.",
     items: [
-      "Ready-made checks for databases, containers and cloud services, instead of scripts",
-      "Network maps drawn from discovery, with live states",
-      "Traffic flows (NetFlow, sFlow, IPFIX): which addresses and applications use the bandwidth",
-      "Major distribution upgrades in waves, Debian 12 to 13 first",
-      "A connection to PSA tools (the ticketing tools of service providers): a ticket per incident",
-      "A mobile app with push notifications",
+      "Apps in the App Store and Google Play, around the same pages as the phone web app",
+      "More of HaloPSA: the ticket shown on the incident page, and acknowledgements written to it",
+      "Rocky Linux 9 to 10 upgrades, once its upgrade tool supports them",
     ],
     roadmap: "Read the roadmap",
   },
@@ -282,7 +317,7 @@ export const en = {
       },
       {
         title: "A subscription buys peace of mind",
-        text: "Support with response times, the tested update channel, validated distribution snapshots and, in Enterprise, high availability.",
+        text: "Support with response times, the tested update channel and, in Enterprise, high availability.",
       },
       {
         title: "Nothing ever stops",
@@ -310,7 +345,7 @@ export const en = {
       basic: {
         name: "Basic",
         tagline: "For small companies.",
-        features: ["Tested update channel", "Validated distribution snapshots", "5 support tickets a year", "Answer by the next business day"],
+        features: ["Tested update channel", "5 support tickets a year", "Answer by the next business day"],
       },
       standard: {
         name: "Standard",

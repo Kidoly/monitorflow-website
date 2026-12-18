@@ -8,6 +8,7 @@ import { pageAlternates, routes, type Lang } from "@/lib/i18n";
 
 const README_INSTALL = `${site.github}#get-started-in-5-minutes`;
 const ROADMAP = `${site.github}/blob/main/docs/roadmap.md`;
+const NETWORK_FLOWS = `${site.github}/blob/main/docs/network-flows.md`;
 
 export function HomePage({ lang }: { lang: Lang }) {
   const c = copyFor(lang);
@@ -107,7 +108,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               ))}
             </div>
           </div>
-          <div className="mock" role="img" aria-label={`${c.ai.mock.alert}. ${c.ai.mock.diagnosis} ${c.ai.mock.suggested}: journalctl --vacuum-size=500M. ${c.ai.mock.risk}.`}>
+          <div className="mock" role="img" aria-label={`${c.ai.mock.alert}. ${c.ai.mock.diagnosis} ${c.ai.mock.suggested}: systemctl restart nginx.service. ${c.ai.mock.risk}.`}>
             <div className="mock-head">{icons.alerts}<span>{c.ai.mock.alert}</span></div>
             <div className="mock-body">
               <div>
@@ -116,7 +117,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               </div>
               <div>
                 <div className="mock-label">{c.ai.mock.suggested}</div>
-                <pre><code>journalctl --vacuum-size=500M</code></pre>
+                <pre><code>systemctl restart nginx.service</code></pre>
               </div>
               <div className="mock-actions">
                 <span className="btn primary" aria-hidden="true">{c.ai.approve}</span>
@@ -161,7 +162,13 @@ export function HomePage({ lang }: { lang: Lang }) {
             <aside className="card">
               <h3>{c.install.requirementsTitle}</h3>
               <ul className="checks" style={{ marginBottom: 20 }}>
-                {c.install.requirements.map((r) => <li key={r}>{r}</li>)}
+                {c.install.requirements.map((r) =>
+                  typeof r === "string" ? (
+                    <li key={r}>{r}</li>
+                  ) : (
+                    <li key={r.text}>{r.text} <a href={NETWORK_FLOWS}>{r.link}</a></li>
+                  ),
+                )}
               </ul>
               <a href={README_INSTALL}>{c.install.fullGuide}</a>
             </aside>

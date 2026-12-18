@@ -32,6 +32,15 @@ export const icons = {
   network: (
     <Icon><rect x="9" y="2" width="6" height="5" rx="1" /><rect x="2" y="17" width="6" height="5" rx="1" /><rect x="16" y="17" width="6" height="5" rx="1" /><path d="M12 7v5M5 17v-3h14v3" /></Icon>
   ),
+  apps: (
+    <Icon><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" /><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></Icon>
+  ),
+  flows: (
+    <Icon><path d="M3 7h13M13 4l3 3-3 3" /><path d="M21 17H8M11 14l-3 3 3 3" /></Icon>
+  ),
+  manage: (
+    <Icon><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m6 9 3 3-3 3M12 15h5" /></Icon>
+  ),
   machines: (
     <Icon><rect x="2" y="4" width="20" height="14" rx="2" /><rect x="5" y="7" width="6" height="4" rx=".5" /><rect x="13" y="7" width="6" height="4" rx=".5" /><path d="M8 21h8" /></Icon>
   ),
