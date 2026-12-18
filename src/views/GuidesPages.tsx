@@ -42,7 +42,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
     <SiteFrame lang={lang} alternates={alternates} current="guides">
       <article className="wrap">
         <div className="article">
-          <nav className="crumbs" aria-label="Breadcrumb">
+          <nav className="crumbs" aria-label={c.crumbs}>
             <ol>
               <li><a href={routes.home[lang]}>MonitorFlow</a></li>
               <li><a href={routes.guides[lang]}>{c.breadcrumb}</a></li>

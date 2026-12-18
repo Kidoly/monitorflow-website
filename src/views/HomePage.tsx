@@ -23,7 +23,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="pills">
               <span className="pill accent">{c.hero.badge}</span>
               <span className="pill warn"><span className="dot" aria-hidden="true" />{c.hero.status}</span>
-              <a className="pill" href={site.latestRelease}>{c.hero.version}{lang === "fr" ? " : " : ": "}{site.version}</a>
+              <a className="pill" href={site.latestRelease}>{c.hero.version}{lang === "fr" ? "\u00a0: " : ": "}{site.version}</a>
             </div>
             <h1>{c.hero.title}</h1>
             <p className="lead">{c.hero.lead}</p>
@@ -108,11 +108,11 @@ export function HomePage({ lang }: { lang: Lang }) {
               ))}
             </div>
           </div>
-          <div className="mock" role="img" aria-label={`${c.ai.mock.alert}. ${c.ai.mock.diagnosis} ${c.ai.mock.suggested}: systemctl restart nginx.service. ${c.ai.mock.risk}.`}>
+          <div className="mock" role="img" aria-label={`${c.ai.mock.alert}. ${c.ai.mock.diagnosis} ${c.ai.mock.suggested}${lang === "fr" ? "\u00a0: " : ": "}systemctl restart nginx.service. ${c.ai.mock.risk}.`}>
             <div className="mock-head">{icons.alerts}<span>{c.ai.mock.alert}</span></div>
             <div className="mock-body">
               <div>
-                <div className="mock-label">AI</div>
+                <div className="mock-label">{c.ai.mock.ai}</div>
                 <div>{c.ai.mock.diagnosis}</div>
               </div>
               <div>
