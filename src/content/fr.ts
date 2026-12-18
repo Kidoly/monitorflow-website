@@ -73,11 +73,11 @@ export const fr: Copy = {
     items: [
       {
         title: "Un agent sur chaque serveur",
-        text: "Un petit programme qui mesure processeur, mémoire, disques, services, ports et journaux, et les envoie au serveur central. Linux (toute distribution avec systemd, x86_64 ou ARM64) et Windows.",
+        text: "Un petit programme qui mesure processeur, mémoire, disques, services, ports et journaux, et les envoie au serveur central. Linux (toute distribution avec systemd, x86_64 ou ARM64) et Windows (x86_64).",
       },
       {
         title: "Sortant uniquement, chiffré",
-        text: "Les agents ne font que se connecter vers l'extérieur : rien à ouvrir dans le pare-feu des serveurs surveillés. Chaque connexion utilise le TLS mutuel (mTLS) : elle est chiffrée, et les deux côtés prouvent qui ils sont avec des certificats.",
+        text: "Les agents ne font que se connecter vers l'extérieur : rien à ouvrir dans le pare-feu des serveurs surveillés, même pour un terminal ou un bureau à distance. Chaque connexion utilise le TLS mutuel (mTLS) : elle est chiffrée, et les deux côtés prouvent qui ils sont avec des certificats.",
       },
       {
         title: "Un relais pour les sites distants",
@@ -106,6 +106,16 @@ export const fr: Copy = {
         ],
       },
       {
+        id: "apps",
+        title: "Bases de données, conteneurs et clouds",
+        points: [
+          "Des vérifications prêtes à l'emploi pour PostgreSQL, MySQL et MariaDB, SQL Server et Redis, avec leurs alertes par défaut",
+          "Les conteneurs Docker, et les clusters Kubernetes avec leurs nœuds, pods et déploiements",
+          "Les applications Java par JMX : mémoire, ramasse-miettes, threads, Tomcat et Kafka",
+          "Les machines virtuelles AWS, Azure et Google Cloud par leurs API, avec des identifiants en lecture seule",
+        ],
+      },
+      {
         id: "network",
         title: "Équipements réseau et sites web",
         points: [
@@ -114,6 +124,16 @@ export const fr: Copy = {
           "N'importe quelle valeur SNMP, avec vos propres fichiers MIB",
           "Les sites web comme un visiteur les voit : code de réponse, texte attendu, temps de réponse, redirections et expiration du certificat",
           "Analysez une plage d'adresses et ajoutez ce qui est trouvé en un clic, à intervalle régulier si vous le voulez",
+        ],
+      },
+      {
+        id: "flows",
+        title: "Flux réseau et cartes du réseau",
+        points: [
+          "NetFlow v5 et v9, IPFIX et sFlow v5, reçus par un relais du site ou le serveur central",
+          "Quelles adresses, applications, protocoles et conversations utilisent la bande passante, 48 heures à la minute et 31 jours à l'heure",
+          "Une alerte quand une adresse consomme trop pendant quelques minutes",
+          "Des cartes en direct d'un site ou d'un client, tirées de la découverte et des dépendances, arrangées à la main et affichées sur un écran mural",
         ],
       },
       {
@@ -136,16 +156,30 @@ export const fr: Copy = {
           "Des règles sur les moyennes et les tendances : « le disque sera plein dans 3 jours »",
           "Mettez en silence une vérification ou tout un serveur, une fois ou chaque semaine ou chaque mois",
           "Astreintes à tour de rôle, et un rappel aux suivants quand personne ne prend l'alerte en charge",
+          "Des notifications sur votre téléphone, sans magasin d'applications : ajoutez MonitorFlow à son écran d'accueil",
         ],
       },
       {
         id: "updates",
         title: "Des mises à jour par vagues, quand vous le décidez",
         points: [
-          "Copies locales (miroirs) des dépôts de paquets Debian, Ubuntu et de la famille RHEL",
-          "À la demande par défaut : les paquets sont récupérés au premier besoin, les miroirs tiennent dans environ 100 Go",
+          "Copies locales (miroirs) des dépôts de paquets de Debian 12 et 13, Ubuntu 22.04 et 24.04 LTS, Rocky Linux et AlmaLinux 9 et 10, pour x86_64",
+          "À la demande par défaut : les paquets sont récupérés au premier besoin et gardés sous un plafond, 100 Go par défaut",
           "Campagnes de mise à jour par vagues, aux heures que vous choisissez, arrêtées en cas d'échec",
+          "Montées de version majeures par vagues : Debian 12 vers 13, Ubuntu LTS vers la suivante, RHEL et AlmaLinux 8 vers 9 et 9 vers 10, Rocky Linux 8 vers 9",
           "Windows Update, et les applications via winget, Flatpak et Snap",
+        ],
+      },
+      {
+        id: "manage",
+        title: "Gérez vos serveurs depuis le navigateur",
+        points: [
+          "Un terminal sur les serveurs Linux et Windows, et le bureau des serveurs Windows, depuis la page du serveur",
+          "Parcourez, téléchargez et envoyez des fichiers",
+          "Une bibliothèque de scripts, lancés sur un serveur, un service métier ou tout un site, maintenant ou plus tard, ou tout seuls quand un incident s'ouvre",
+          "Installez et retirez des logiciels d'un catalogue : winget et MSI sous Windows, apt et dnf sous Linux",
+          "Ce dont chaque serveur est fait et ce qu'il fait tourner, cherchable dans tout le parc, avec ses changements dans le temps",
+          "Accès à distance, scripts et logiciels seulement sur les serveurs installés pour. Tout est tracé dans le journal d'audit",
         ],
       },
       {
@@ -175,6 +209,7 @@ export const fr: Copy = {
           "Reprenez hôtes, vérifications, seuils et canaux depuis un autre outil de supervision, avec un aperçu d'abord",
           "Une API publique documentée en OpenAPI : tout ce que fait l'interface web",
           "Webhooks sortants signés, et plugins signés pour ajouter vérifications et canaux",
+          "HaloPSA : un ticket par incident, fermé quand il est résolu, et les serveurs synchronisés comme assets",
         ],
       },
       {
@@ -191,9 +226,9 @@ export const fr: Copy = {
   },
   ai: {
     eyebrow: "L'IA propose, une personne valide",
-    title: "Rien ne s'exécute sans qu'une personne dise oui.",
+    title: "Rien de risqué ne s'exécute sans qu'une personne dise oui.",
     lead:
-      "Quand une alerte s'ouvre, une IA lit le contexte, pose un diagnostic et propose une commande. Vous la lisez, puis cliquez sur Approuver et exécuter, ou non.",
+      "Quand une alerte s'ouvre, une IA lit le contexte, pose un diagnostic et propose une commande. Vous la lisez, puis l'approuvez, la modifiez ou la refusez.",
     points: [
       {
         title: "Le fournisseur de votre choix, ou rien qui sort",
@@ -201,7 +236,7 @@ export const fr: Copy = {
       },
       {
         title: "Des niveaux de risque",
-        text: "Les commandes qui ne font que lire, comme l'espace disque, peuvent s'exécuter seules. Tout ce qui modifie un serveur attend une personne. Les commandes dangereuses sont refusées d'office, quoi que dise le modèle.",
+        text: "Les commandes qui ne font que lire, comme l'espace disque, s'exécutent seules, tout comme deux nettoyages qui ne perdent rien (cache des paquets, anciens journaux). Les autres modifications attendent une personne, sauf si un administrateur laisse celles à impact faible s'exécuter seules. Les commandes dangereuses sont refusées d'office, quoi que dise le modèle.",
       },
       {
         title: "Vos serveurs acceptent d'abord",
@@ -212,12 +247,12 @@ export const fr: Copy = {
         text: "Chaque proposition, validation, commande et sortie va dans un journal d'audit qui ne peut pas être modifié en douce.",
       },
     ],
-    approve: "Approuver et exécuter",
+    approve: "Approuver",
     mock: {
-      alert: "Disque /var à 95 % sur web-02",
-      diagnosis: "D'anciens journaux remplissent /var.",
+      alert: "nginx arrêté sur web-02",
+      diagnosis: "Un rechargement raté a arrêté nginx. Sa configuration est de nouveau valide.",
       suggested: "Commande proposée",
-      risk: "Modifie le serveur : attend une personne",
+      risk: "Impact faible : attend une personne",
       audit: "Écrit dans le journal d'audit",
     },
   },
@@ -236,7 +271,7 @@ export const fr: Copy = {
       },
       {
         title: "Ajoutez vos serveurs",
-        text: "Dans l'interface web, ouvrez Administration › Ajouter des serveurs et copiez la commande, avec son jeton. La même commande sert pour tous les serveurs Linux. Pour Windows, la même page donne une ligne PowerShell.",
+        text: "Dans l'interface web, ouvrez Paramètres › Ajouter des serveurs et copiez la commande, avec son jeton. La même commande sert pour tous les serveurs Linux. Pour Windows, la même page donne une ligne PowerShell.",
       },
       {
         title: "Regardez-les arriver",
@@ -247,9 +282,12 @@ export const fr: Copy = {
     copied: "Copié",
     requirementsTitle: "Ce qu'il vous faut",
     requirements: [
-      "Une machine Linux avec 2 vCPU et 4 Go de mémoire : assez pour environ 8 000 serveurs lors de notre test de charge. Docker est installé pour vous s'il manque.",
-      "Les ports 443 et 80 (interface web), 7443 et 7445 (agents et relais), 7480 (paquets, si vous utilisez les mises à jour).",
-      "Les serveurs à surveiller : tout Linux avec systemd (x86_64 ou ARM64), ou Windows.",
+      "Une machine Linux (x86_64 ou ARM64) avec 2 vCPU, 4 Go de mémoire et OpenSSL 3 (Debian 12, Ubuntu 22.04, RHEL 9 ou plus récent) : assez pour environ 8 000 serveurs lors de notre test de charge. Docker est installé pour vous s'il manque.",
+      {
+        text: "Les ports 443 et 80 (interface web), 7443 et 7445 (agents et relais), 7480 (paquets, si vous utilisez les mises à jour). UDP 2055, 6343 et 4739 seulement si des équipements envoient leurs flux réseau au serveur central.",
+        link: "Tous les ports et connexions (en anglais)",
+      },
+      "Les serveurs à surveiller : tout Linux avec systemd (x86_64 ou ARM64), ou Windows (x86_64).",
     ],
     fullGuide: "Guide d'installation complet (en anglais)",
   },
@@ -257,12 +295,9 @@ export const fr: Copy = {
     title: "Bientôt",
     lead: "Sur la feuille de route, pas encore dans une version.",
     items: [
-      "Des vérifications prêtes à l'emploi pour bases de données, conteneurs et services cloud, sans script",
-      "Des cartes du réseau tirées de la découverte, avec les états en direct",
-      "Les flux réseau (NetFlow, sFlow, IPFIX) : quelles adresses et applications utilisent la bande passante",
-      "Les montées de version majeures des distributions par vagues, de Debian 12 à 13 d'abord",
-      "Une connexion aux outils PSA (les outils de tickets des prestataires) : un ticket par incident",
-      "Une application mobile avec notifications",
+      "Des applications dans l'App Store et Google Play, autour des mêmes pages que l'application web du téléphone",
+      "Plus de HaloPSA : le ticket affiché sur la page de l'incident, et les prises en charge écrites dessus",
+      "Les montées de version de Rocky Linux 9 vers 10, dès que son outil de mise à niveau les prend en charge",
     ],
     roadmap: "Lire la feuille de route",
   },
@@ -284,7 +319,7 @@ export const fr: Copy = {
       },
       {
         title: "Un abonnement achète la tranquillité",
-        text: "Du support avec des délais de réponse, le canal de mises à jour testé, des instantanés de distribution validés et, en Enterprise, la haute disponibilité.",
+        text: "Du support avec des délais de réponse, le canal de mises à jour testé et, en Enterprise, la haute disponibilité.",
       },
       {
         title: "Rien ne s'arrête jamais",
@@ -312,7 +347,7 @@ export const fr: Copy = {
       basic: {
         name: "Basic",
         tagline: "Pour les petites entreprises.",
-        features: ["Canal de mises à jour testé", "Instantanés de distribution validés", "5 tickets de support par an", "Réponse le jour ouvré suivant"],
+        features: ["Canal de mises à jour testé", "5 tickets de support par an", "Réponse le jour ouvré suivant"],
       },
       standard: {
         name: "Standard",
