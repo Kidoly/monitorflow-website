@@ -231,7 +231,7 @@ export const en = {
     points: [
       {
         title: "Any provider, or none outside",
-        text: "Anthropic, OpenAI, any OpenAI-compatible API, or a local model (Ollama, llama.cpp, vLLM) so nothing leaves your network. Secrets are removed from what is sent.",
+        text: "Anthropic, with an API key or the Claude subscription you already pay for, OpenAI, any OpenAI-compatible API, or a local model (Ollama, llama.cpp, vLLM) so nothing leaves your network. Secrets are removed from what is sent.",
       },
       {
         title: "Risk tiers",
