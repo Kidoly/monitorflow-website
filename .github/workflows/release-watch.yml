@@ -40,12 +40,15 @@ jobs:
           fi
           echo "Latest release: $latest. Copy reviewed for: $reviewed."
           prefix="Update the site for MonitorFlow"
+          # With no issue open, the loops below read one empty line: an `if`
+          # skips it, where `[ -n ] && ...` would end the loop, and the step
+          # under bash -e, with status 1.
           open=$(gh issue list --state open --search "\"$prefix\" in:title" --json number,title --jq '.[] | "\(.number)\t\(.title)"')
 
           if [ "$(printf '%s\n%s\n' "$reviewed" "$latest" | sort -V | tail -1)" = "$reviewed" ]; then
             # Up to date: close what an earlier run opened.
             printf '%s\n' "$open" | while IFS="$(printf '\t')" read -r number title; do
-              [ -n "$number" ] && gh issue close "$number" --comment "The copy is reviewed for $reviewed."
+              if [ -n "$number" ]; then gh issue close "$number" --comment "The copy is reviewed for $reviewed."; fi
             done
             exit 0
           fi
@@ -57,7 +60,7 @@ jobs:
           fi
           # An older release's issue is replaced by the newer one.
           printf '%s\n' "$open" | while IFS="$(printf '\t')" read -r number _; do
-            [ -n "$number" ] && gh issue close "$number" --comment "Replaced by the issue for $latest."
+            if [ -n "$number" ]; then gh issue close "$number" --comment "Replaced by the issue for $latest."; fi
           done
           gh issue create --title "$title" --body "$(cat <<BODY
           MonitorFlow $latest is out, and the site's copy was last checked against $reviewed.
