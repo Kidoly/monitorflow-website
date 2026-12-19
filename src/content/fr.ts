@@ -233,7 +233,7 @@ export const fr: Copy = {
     points: [
       {
         title: "Le fournisseur de votre choix, ou rien qui sort",
-        text: "Anthropic, OpenAI, toute API compatible OpenAI, ou un modèle local (Ollama, llama.cpp, vLLM) pour que rien ne quitte votre réseau. Les secrets sont retirés de ce qui est envoyé.",
+        text: "Anthropic, avec une clé API ou l’abonnement Claude que vous payez déjà, OpenAI, toute API compatible OpenAI, ou un modèle local (Ollama, llama.cpp, vLLM) pour que rien ne quitte votre réseau. Les secrets sont retirés de ce qui est envoyé.",
       },
       {
         title: "Des niveaux de risque",
